@@ -44,12 +44,12 @@ test.describe("public application smoke", () => {
   test("robots and sitemap are public and never emit localhost canonical URLs", async ({ request }) => {
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
-    expect(await robots.text()).toContain("https://hezqara.vercel.app/sitemap.xml");
+    expect(await robots.text()).toContain("https://hezqara.tinlance.com/sitemap.xml");
 
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
     const sitemapBody = await sitemap.text();
-    expect(sitemapBody).toContain("https://hezqara.vercel.app/");
+    expect(sitemapBody).toContain("https://hezqara.tinlance.com/");
     expect(sitemapBody).not.toContain("localhost");
   });
 });

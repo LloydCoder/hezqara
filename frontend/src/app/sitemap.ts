@@ -19,10 +19,10 @@ const pages = [
   "/sign-up",
 ];
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hezqara.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://hezqara.tinlance.com").replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteUrl.replace(/\/$/, "");
+  const base = siteUrl;
 
   return pages.map((path) => ({
     url: `${base}${path}`,
